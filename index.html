@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>심플 메모</title>
 <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
@@ -57,6 +57,7 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif;
   background: var(--editor-bg);
@@ -189,15 +190,15 @@ dialog input:focus { border-color: var(--accent); }
   #app.show-editor #listPane, #app:not(.show-editor) #editorPane { display: none; }
   #listPane { border-right: 0; background: var(--m-bg); }
   .list-head { padding: calc(env(safe-area-inset-top) + 10px) 10px 4px 18px; }
-  .list-head h1 { font-size: 32px; }
+  .list-head h1 { font-size: 34px; }
   #newBtn { display: none; }
-  .icon-btn { width: 40px; height: 40px; color: var(--accent); }
-  .icon-btn svg { width: 24px; height: 24px; }
+  .icon-btn { width: 42px; height: 42px; color: var(--accent); }
+  .icon-btn svg { width: 25px; height: 25px; }
   .search { margin: 4px 16px 4px; }
-  .search input { height: 36px; font-size: 16px; border-radius: 10px; }
-  .search svg { top: 10px; }
+  .search input { height: 40px; font-size: 17px; border-radius: 10px; padding-left: 34px; }
+  .search svg { top: 11px; left: 10px; width: 18px; height: 18px; }
   #list { padding: 0 16px 16px; }
-  .group h3 { margin: 20px 4px 8px; font-size: 20px; font-weight: 700; color: var(--text); }
+  .group h3 { margin: 22px 4px 8px; font-size: 22px; font-weight: 700; color: var(--text); }
   .group .card { overflow: hidden; border-radius: 12px; background: var(--editor-bg); }
   .item { padding: 11px 16px 12px; border-radius: 0; }
   .item::after { left: 16px; right: 0; }
@@ -207,16 +208,36 @@ dialog input:focus { border-color: var(--accent); }
   .item.sel .t, .item.sel .d { color: var(--text); }
   .item.sel .p { color: var(--text-2); opacity: 1; }
   .item:active { background: var(--sel-2); }
-  .item .t { font-size: 16px; }
-  .item .m { font-size: 14px; }
-  .list-foot { justify-content: center; position: relative; min-height: 48px; padding: 6px 60px calc(6px + env(safe-area-inset-bottom)); border-top: 0; background: var(--m-bg); }
+  .item { padding: 12px 16px 13px; }
+  .item .t { font-size: 18px; }
+  .item .m { margin-top: 3px; font-size: 15.5px; }
+  .none { font-size: 16px; }
+  .list-foot { justify-content: center; position: relative; min-height: 52px; padding: 6px 60px calc(6px + env(safe-area-inset-bottom)); border-top: 0; background: var(--m-bg); font-size: 13.5px; }
   .foot-info { flex: none; flex-direction: column; align-items: center; gap: 0; }
   #count:not(:empty) + #syncText::before { content: none; }
   #newBtn2 { display: grid; position: absolute; right: 10px; top: 4px; }
   .editor-head { height: auto; padding: calc(env(safe-area-inset-top) + 6px) 8px 4px 8px; }
-  .back { display: flex; }
+  .back { display: flex; font-size: 18px; }
+  .back svg { width: 26px; height: 26px; }
   .editor-scroll { padding-bottom: 45vh; }
-  .editor { padding: 0 20px; font-size: 17px; line-height: 1.55; }
+  .date { font-size: 13.5px; }
+  .editor { padding: 0 20px; font-size: 18.5px; line-height: 1.55; }
+  .editor .chk { padding-left: 32px; }
+  .editor .chk::before { width: 21px; height: 21px; top: calc(.775em - 10.5px); }
+  .editor .chk.done::after { left: 8.5px; top: calc(.775em - 7px); width: 7px; height: 12px; }
+  .editor .tbl td, .editor .tbl th { min-width: 80px; padding: 6px 10px; }
+  .tblbar button { height: 36px; padding: 0 11px; font-size: 15px; }
+  #toast { font-size: 15px; padding: 12px 18px; }
+  /* 설정 창: 입력 칸 글자가 16px보다 작으면 아이폰이 화면을 확대해 버려요. */
+  dialog { padding: 24px 22px 20px; }
+  dialog h2 { font-size: 20px; }
+  dialog .hint { font-size: 15px; }
+  dialog label { font-size: 15px; }
+  dialog input { height: 46px; font-size: 17px; }
+  .msg { font-size: 15px; }
+  .btn { height: 42px; padding: 0 18px; font-size: 16px; }
+  .link { font-size: 15px; }
+  .extra { flex-direction: column; align-items: flex-start; gap: 14px; }
   .editor .img .rz { width: 26px; height: 26px; right: -10px; bottom: -10px; }
   .note-tools .sep { margin: 0 2px; }
   .empty { display: none; }
@@ -355,9 +376,11 @@ dialog input:focus { border-color: var(--accent); }
   $('#settingsBtn').innerHTML = ICON.settings;
   pinBtn.innerHTML = ICON.pin;
   $('#deleteBtn').innerHTML = ICON.trash;
-  const newKey = isMac ? '⌥⌘N' : 'Ctrl+Alt+N';
+  // 설치한 앱 창에서는 Ctrl+N(⌘N)을 쓸 수 있어요. 브라우저 탭에서는 브라우저가 새 창을 열어서 Ctrl+Alt+N을 써요.
+  const isApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const newKey = isApp() ? (isMac ? '⌘N' : 'Ctrl+N') : (isMac ? '⌥⌘N' : 'Ctrl+Alt+N');
   $('#newBtn').title = `새로운 메모 (${newKey})`;
-  searchEl.placeholder = `검색 (${isMac ? '⌘F' : 'Ctrl+F'})`;
+  searchEl.placeholder = matchMedia('(pointer: coarse)').matches ? '검색' : `검색 (${isMac ? '⌘F' : 'Ctrl+F'})`;
 
   $('#chkBtn').innerHTML = ICON.checklist;
   $('#tableBtn').innerHTML = ICON.table;
@@ -367,6 +390,7 @@ dialog input:focus { border-color: var(--accent); }
 
   editor.setAttribute('contenteditable', 'true');
   try { document.execCommand('defaultParagraphSeparator', false, 'div'); } catch (e) {}
+  try { document.execCommand('styleWithCSS', false, false); } catch (e) {} // 굵게를 <b>로 넣도록
 
   /* ---------- 유틸 ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -405,6 +429,9 @@ dialog input:focus { border-color: var(--accent); }
   const RE_SEP = /^\|(\s*:?-+:?\s*\|)+\s*$/;
   const IMG_NAME = /^[A-Za-z0-9_-]{1,80}\.(?:jpg|png|gif|webp)$/;
   const isRow = (l) => /^\|.*\|\s*$/.test(l);
+  // 굵게: **글자**
+  const RE_BOLD = /\*\*([^\s*](?:.*?[^\s*])??)\*\*/g;
+  const inl = (s) => esc(s).replace(RE_BOLD, '<b>$1</b>');
 
   function splitRow(line) {
     const s = line.trim().replace(/^\|/, '').replace(/\|$/, '');
@@ -429,6 +456,7 @@ dialog input:focus { border-color: var(--accent); }
       if ((m = RE_CHK.exec(l))) s = m[2];
       else if (isRow(l)) s = splitRow(l).filter(Boolean).join('  ');
       else s = l;
+      s = s.replace(RE_BOLD, '$1');
       s = s.trim();
       if (s) out.push(s);
     }
@@ -499,7 +527,7 @@ dialog input:focus { border-color: var(--accent); }
   function tableHtml(rows) {
     const cols = Math.max(1, ...rows.map((r) => r.length));
     return '<table class="tbl"><tbody>' + rows.map((r) => '<tr>' +
-      Array.from({ length: cols }, (_, i) => `<td>${esc(r[i] || '') || '<br>'}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+      Array.from({ length: cols }, (_, i) => `<td>${inl(r[i] || '') || '<br>'}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
   }
   function mdToHtml(md) {
     const lines = String(md).split('\n');
@@ -518,9 +546,9 @@ dialog input:focus { border-color: var(--accent); }
       } else if ((m = RE_IMG.exec(l))) {
         html += imgHtml(m[1], m[2]); kinds.push('b');
       } else if ((m = RE_CHK.exec(l))) {
-        html += `<div class="chk${m[1] === ' ' ? '' : ' done'}">${esc(m[2]) || '<br>'}</div>`; kinds.push('c');
+        html += `<div class="chk${m[1] === ' ' ? '' : ' done'}">${inl(m[2]) || '<br>'}</div>`; kinds.push('c');
       } else {
-        html += `<div>${esc(l) || '<br>'}</div>`; kinds.push(l ? 't' : 'e');
+        html += `<div>${inl(l) || '<br>'}</div>`; kinds.push(l ? 't' : 'e');
       }
     }
     // 표나 사진이 맨 끝이면 이어 쓸 수 있게 빈 줄을 하나 붙여요. (저장할 때는 빼요)
@@ -530,12 +558,24 @@ dialog input:focus { border-color: var(--accent); }
     return html;
   }
 
-  function textOf(nodes) {
+  /** 블록의 글자를 뽑아요. md가 true면 굵은 글씨를 **글자**로 적어요. */
+  function textOf(nodes, md) {
     let s = '';
     const walk = (n) => {
       if (n.nodeType === 3) { s += n.nodeValue; return; }
       if (n.nodeType !== 1 || isImgBlock(n)) return;
       if (n.nodeName === 'BR') { s += '\n'; return; }
+      if (md && (n.nodeName === 'B' || n.nodeName === 'STRONG')) {
+        const outer = s;
+        s = '';
+        for (const c of n.childNodes) walk(c);
+        // 줄마다 따로 감싸고, 앞뒤 공백은 ** 바깥으로 빼야 마크다운에서 굵게 읽혀요.
+        s = outer + s.split('\n').map((seg) => {
+          const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(seg);
+          return m[2] ? `${m[1]}**${m[2]}**${m[3]}` : seg;
+        }).join('\n');
+        return;
+      }
       const blk = isBlockNode(n) || n.nodeName === 'TR';
       if (blk && s && !s.endsWith('\n')) s += '\n';
       for (const c of n.childNodes) walk(c);
@@ -546,7 +586,7 @@ dialog input:focus { border-color: var(--accent); }
     return s.endsWith('\n') ? s.slice(0, -1) : s;
   }
   function tableMd(t) {
-    const rows = [...t.rows].map((tr) => [...tr.cells].map((td) => cellMd(textOf([td]))));
+    const rows = [...t.rows].map((tr) => [...tr.cells].map((td) => cellMd(textOf([td], true))));
     if (!rows.length) return [];
     const cols = Math.max(1, ...rows.map((r) => r.length));
     const line = (r) => '| ' + Array.from({ length: cols }, (_, i) => r[i] || '').join(' | ') + ' |';
@@ -562,7 +602,7 @@ dialog input:focus { border-color: var(--accent); }
     const out = [];
     let run = [];
     const flush = () => {
-      if (run.some((n) => n.nodeName === 'BR' || n.textContent)) out.push({ k: 't', md: textOf(run).split('\n') });
+      if (run.some((n) => n.nodeName === 'BR' || n.textContent)) out.push({ k: 't', md: textOf(run, true).split('\n') });
       run = [];
     };
     for (const n of root.childNodes) {
@@ -571,7 +611,7 @@ dialog input:focus { border-color: var(--accent); }
       if (isTable(n)) out.push({ k: 'b', md: tableMd(n) });
       else if (isImgBlock(n)) { const s = imgMd(n); if (s) out.push({ k: 'b', md: [s] }); }
       else {
-        const lines = textOf([n]).split('\n');
+        const lines = textOf([n], true).split('\n');
         if (n.classList.contains('chk')) {
           out.push({ k: 'c', md: [`- [${n.classList.contains('done') ? 'x' : ' '}] ${lines[0]}`] });
           if (lines.length > 1) out.push({ k: 't', md: lines.slice(1) });
@@ -673,17 +713,26 @@ dialog input:focus { border-color: var(--accent); }
   }
 
   /* ---------- 편집기: 정리 ---------- */
-  const UNWRAP = 'span, font, b, i, u, s, strong, em, strike, a, mark, small, big, sub, sup, code';
-  /** 브라우저가 끼워 넣는 서식 태그를 지우고, 맨 바깥 글자를 줄로 감싸요. */
+  const UNWRAP = 'span, font, i, u, s, em, strike, a, mark, small, big, sub, sup, code';
+  const toBold = (el) => { const b = document.createElement('b'); b.append(...el.childNodes); el.replaceWith(b); };
+  /** 브라우저가 끼워 넣는 서식 태그를 지우고(굵게만 남겨요), 맨 바깥 글자를 줄로 감싸요. */
   function normalize() {
     if (composing) return;
     const sel = getSelection();
     const keep = sel.rangeCount && editor.contains(sel.anchorNode) ? [sel.anchorNode, sel.anchorOffset] : null;
     let moved = false, lastRun = null;
+    for (const el of editor.querySelectorAll('strong')) { toBold(el); moved = true; }
     for (const el of editor.querySelectorAll(UNWRAP)) {
       if (el.closest('.img')) continue;
-      el.replaceWith(...el.childNodes);
+      const fw = el.style ? el.style.fontWeight : '';
+      if (el.nodeName === 'SPAN' && (fw === 'bold' || +fw >= 600) && !el.closest('b')) toBold(el);
+      else el.replaceWith(...el.childNodes);
       moved = true;
+    }
+    for (const el of editor.querySelectorAll('b b')) { el.replaceWith(...el.childNodes); moved = true; }
+    for (const el of editor.querySelectorAll('b')) {
+      if (!el.textContent) { el.replaceWith(...el.childNodes); moved = true; }
+      else if (el.attributes.length) for (const a of [...el.attributes]) el.removeAttribute(a.name);
     }
     for (const el of editor.querySelectorAll('[style]')) if (!el.closest('.img')) el.removeAttribute('style');
     let run = null;
@@ -705,8 +754,9 @@ dialog input:focus { border-color: var(--accent); }
   }
   /** 엔터로 줄이 나뉜 뒤 새 줄의 종류를 맞춰요. 체크리스트에서 나눈 줄은 체크 안 된 체크리스트가 돼요. */
   function fixSplit() {
-    const sf = splitFrom;
+    const sf = splitFrom, bullet = bulletNext;
     splitFrom = null;
+    bulletNext = null;
     if (!sf || !sf.isConnected) return;
     const ctx = caretCtx();
     const nb = ctx && ctx.block;
@@ -718,6 +768,13 @@ dialog input:focus { border-color: var(--accent); }
       return;
     }
     nb.className = chk ? 'chk' : '';
+    // 글머리표 줄에서 엔터 → 새 줄에도 글머리표를 붙여요.
+    if (bullet) {
+      if (!textOf([nb])) nb.innerHTML = '';
+      nb.insertBefore(document.createTextNode(bullet), nb.firstChild);
+      if (!nb.lastChild || nb.lastChild.nodeType === 3) nb.appendChild(document.createElement('br'));
+      setCaretAt(nb, bullet.length);
+    }
   }
   function commit() {
     const n = notes[currentId];
@@ -758,6 +815,31 @@ dialog input:focus { border-color: var(--accent); }
     placeCaret(b, false);
     return true;
   }
+  /* ---------- 편집기: 글머리표 ---------- */
+  const RE_BULLET_SHORTCUT = /^(\s*)- $/;
+  const RE_BULLET = /^(\s*)• /;
+  let bulletNext = null;
+  /** 커서 앞(줄 맨 앞부터 커서까지)을 범위로 돌려줘요. */
+  function rangeBefore(b, ctx) {
+    const r = document.createRange();
+    r.selectNodeContents(b);
+    try { r.setEnd(ctx.range.startContainer, ctx.range.startOffset); } catch (e) { return null; }
+    return r;
+  }
+  /** 줄 맨 앞에서 - 다음에 스페이스를 치면 • 글머리표로 바꿔요. 실행 취소(Ctrl+Z)하면 - 로 돌아가요. */
+  function bulletShortcut() {
+    const ctx = caretCtx();
+    if (!ctx || ctx.cell || !ctx.range.collapsed) return false;
+    const b = ctx.block;
+    if (!b || isSolid(b) || b.classList.contains('chk')) return false;
+    const r = rangeBefore(b, ctx);
+    const m = r && RE_BULLET_SHORTCUT.exec(r.toString().replace(/ /g, ' '));
+    if (!m) return false;
+    setRange(r);
+    document.execCommand('insertText', false, m[1] + '• ');
+    return true;
+  }
+
   function toggleChecklist() {
     if (!currentId) return;
     restoreLastRange();
@@ -1122,17 +1204,18 @@ dialog input:focus { border-color: var(--accent); }
   editor.addEventListener('compositionstart', () => { composing = true; selectImg(null); });
   editor.addEventListener('compositionend', () => {
     composing = false;
-    setTimeout(() => { normalize(); chkShortcut(); commit(); if (remotePending) applyRemoteToEditor(); }, 0);
+    setTimeout(() => { normalize(); chkShortcut() || bulletShortcut(); commit(); if (remotePending) applyRemoteToEditor(); }, 0);
   });
   editor.addEventListener('input', (e) => {
-    if (!composing && !e.isComposing) { normalize(); fixSplit(); chkShortcut(); }
+    if (!composing && !e.isComposing) { normalize(); fixSplit(); chkShortcut() || bulletShortcut(); }
     commit();
     updateTableBar();
   });
 
   editor.addEventListener('beforeinput', (e) => {
     const t = e.inputType;
-    if (/^format/.test(t) || t === 'insertLink') { e.preventDefault(); return; }
+    // 서식은 굵게만 허용해요.
+    if ((/^format/.test(t) && t !== 'formatBold') || t === 'insertLink') { e.preventDefault(); return; }
     if (t === 'deleteContentBackward' || t === 'deleteContentForward') { onDeleteKey(e, t === 'deleteContentBackward'); return; }
     selectImg(null);
     if (t === 'insertParagraph' || t === 'insertLineBreak') onEnter(e);
@@ -1148,6 +1231,13 @@ dialog input:focus { border-color: var(--accent); }
       const text = textOf([b]);
       // 빈 체크리스트 줄에서 엔터 → 체크리스트를 끝내요.
       if (b.classList.contains('chk') && !text.trim()) { e.preventDefault(); b.className = ''; commit(); return; }
+      const bm = !b.classList.contains('chk') && RE_BULLET.exec(text.replace(/ /g, ' '));
+      if (bm) {
+        // 글자 없는 글머리표 줄에서 엔터 → 글머리표를 끝내요.
+        if (text.trim() === '•') { e.preventDefault(); b.innerHTML = '<br>'; placeCaret(b, false); commit(); return; }
+        const before = rangeBefore(b, ctx);
+        if (before && before.toString().length >= bm[0].length) bulletNext = bm[0];
+      }
     }
     splitFrom = b;
     if (e.inputType === 'insertLineBreak') { e.preventDefault(); document.execCommand('insertParagraph'); }
@@ -1165,6 +1255,11 @@ dialog input:focus { border-color: var(--accent); }
     const b = ctx.block;
     if (!b || isSolid(b)) return;
     if (back) {
+      // 글머리표 바로 뒤에서 지우기 → "• "를 한 번에 지워요.
+      if (!b.classList.contains('chk')) {
+        const r = rangeBefore(b, ctx);
+        if (r && /^\s*• $/.test(r.toString().replace(/ /g, ' '))) { e.preventDefault(); setRange(r); document.execCommand('delete'); return; }
+      }
       if (!caretAtStart(b, ctx.range)) return;
       // 체크리스트 줄 맨 앞에서 지우기 → 일반 줄로 바꿔요.
       if (b.classList.contains('chk')) { e.preventDefault(); b.className = ''; commit(); return; }
@@ -1398,22 +1493,33 @@ dialog input:focus { border-color: var(--accent); }
   }
 
   /* ---------- 모바일 화면 전환 ---------- */
+  /** 휴대폰 맨 위 상태 표시줄 색을 지금 화면 배경색과 맞춰요. 색이 다르면 위쪽이 뿌옇게 떠 보여요. */
+  function syncThemeColor() {
+    const cs = getComputedStyle(document.documentElement);
+    const v = (name) => cs.getPropertyValue(name).trim();
+    const color = isMobile() ? (app.classList.contains('show-editor') ? v('--editor-bg') : v('--m-bg')) : v('--list-bg');
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
+    document.documentElement.style.backgroundColor = color;
+  }
   function showEditor() {
     if (!isMobile() || app.classList.contains('show-editor')) return;
     app.classList.add('show-editor');
+    syncThemeColor();
     history.pushState({ sn: 'editor' }, '');
   }
   function showList(fromDelete) {
     if (!fromDelete) discardIfEmpty(currentId);
     app.classList.remove('show-editor');
+    syncThemeColor();
     editor.blur();
     renderList();
     if (history.state && history.state.sn === 'editor') history.back();
   }
   $('#backBtn').addEventListener('click', () => showList());
   window.addEventListener('popstate', () => {
-    if (app.classList.contains('show-editor')) { discardIfEmpty(currentId); app.classList.remove('show-editor'); editor.blur(); renderList(); }
+    if (app.classList.contains('show-editor')) { discardIfEmpty(currentId); app.classList.remove('show-editor'); syncThemeColor(); editor.blur(); renderList(); }
   });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeColor);
 
   /* ---------- 동기화 ---------- */
   let syncing = false, syncAgain = false, syncTimer = null, lastAttempt = 0;
@@ -1736,10 +1842,12 @@ dialog input:focus { border-color: var(--accent); }
     if (mod && e.shiftKey && !e.altKey && e.code === 'KeyL' && currentId && !dlg.open) { e.preventDefault(); toggleChecklist(); }
     else if (mod && e.altKey && !e.shiftKey && e.code === 'KeyT' && currentId && !dlg.open) { e.preventDefault(); insertTable(); }
     else if (mod && e.altKey && e.code === 'KeyN') { e.preventDefault(); newNote(); }
+    else if (mod && !e.altKey && !e.shiftKey && e.code === 'KeyN' && isApp()) { e.preventDefault(); newNote(); }
     else if (mod && !e.altKey && !e.shiftKey && e.code === 'KeyF' && !dlg.open) { e.preventDefault(); if (isMobile()) showList(); searchEl.focus(); searchEl.select(); }
   });
   mobileMQ.addEventListener('change', () => {
     if (!isMobile()) app.classList.remove('show-editor');
+    syncThemeColor();
     renderList();
   });
 
@@ -1750,6 +1858,7 @@ dialog input:focus { border-color: var(--accent); }
     if (!currentId || !notes[currentId] || notes[currentId].deleted) currentId = isMobile() ? null : (sortedNotes()[0] || {}).id || null;
     renderList();
     renderEditor();
+    syncThemeColor();
     setStatus(cfg.url ? 'idle' : 'local');
     handleSetupLink();
     if (/[?&]new\b/.test(location.search)) {
